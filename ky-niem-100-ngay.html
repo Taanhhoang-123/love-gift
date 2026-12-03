@@ -5041,11 +5041,33 @@
         font-size: 13.5px;
       }
       .art {
-        max-width: 300px;
-        width: 86%;
+        max-width: 310px;
+        width: 88%;
         margin: 0 auto;
       }
-      .art-label { font-size: 22px; }
+      .art-label {
+        position: static;
+        display: block;
+        margin-top: 6px;
+        text-align: center;
+        font-size: 22px;
+        transform: rotate(-2deg);
+      }
+      /* Cây hoa anh đào hiển thị trọn vẹn 100% không bị cắt hai bên trên mobile */
+      .sakura-stage {
+        height: auto !important;
+        min-height: 270px;
+        padding: 12px 6px 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sakura-svg {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        display: block;
+      }
 
       /* 3 Khung Polaroid thẳng hàng gọn đẹp trên điện thoại */
       .section { padding: 48px 0; }
@@ -5335,9 +5357,9 @@
             <path d="M90 260 240 135 390 260v175H90Z" fill="#ce8fa0"/>
             <rect x="116" y="141" width="248" height="262" rx="3" fill="#fffaf1" stroke="#ead9cf"/>
             <rect x="128" y="153" width="224" height="238" fill="url(#dots)"/>
-            <text x="240" y="188" text-anchor="middle" font-family="'Lora', serif" font-size="12" fill="#a77882" letter-spacing="4">100 DAYS</text>
-            <path d="M240 286c-72-45-61-95-27-93 17 0 27 13 27 13s10-13 27-13c34-2 45 48-27 93Z" fill="#a94662"/>
-            <text x="240" y="322" text-anchor="middle" font-family="'Lora', serif" font-style="italic" font-size="20" fill="#875260">Happy 100 days, Tuyến.</text>
+            <text x="240" y="182" text-anchor="middle" font-family="'Lora', serif" font-size="12" fill="#a77882" letter-spacing="4">100 DAYS</text>
+            <path d="M240 274c-64-40-54-84-24-82 15 0 24 11 24 11s9-11 24-11c30-2 40 42-24 82Z" fill="#a94662"/>
+            <text x="240" y="298" text-anchor="middle" font-family="'Lora', serif" font-style="italic" font-size="16" fill="#875260">Happy 100 days, Tuyến.</text>
             <path d="M90 260 240 355 390 260v175H90Z" fill="url(#env)"/>
             <path d="m90 435 150-111 150 111" fill="#e8afbd" stroke="#f2c7ce"/>
             <path d="m90 260 150 95 150-95" fill="none" stroke="#bd7f91" stroke-opacity=".35"/>
@@ -5587,7 +5609,7 @@
       <div class="sakura-stage" id="sakura-stage" title="Chạm vào cành cây để hoa nở rộ">
         <canvas id="sakura-petal-canvas"></canvas>
 
-        <svg class="sakura-svg" id="sakura-svg" viewBox="0 0 920 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <svg class="sakura-svg" id="sakura-svg" viewBox="0 0 920 440" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="branchGrad" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#4e2e32"/>
