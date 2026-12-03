@@ -5552,9 +5552,7 @@
 
         <div class="coverflow-controls-wrap">
           <div class="coverflow-nav-pill">
-            <button type="button" class="coverflow-arrow-btn" id="album-btn-prev" aria-label="Ảnh trước">‹</button>
             <div class="coverflow-dots" id="coverflow-dots"></div>
-            <button type="button" class="coverflow-arrow-btn" id="album-btn-next" aria-label="Ảnh tiếp theo">›</button>
           </div>
 
           <div class="coverflow-actions-row">
@@ -5565,7 +5563,7 @@
         </div>
       </div>
 
-      <p class="flipbook-hint">💡 Chạm vào các tấm ảnh hai bên hoặc vuốt ngang để lướt, chạm ảnh ở giữa để phóng to ✦</p>
+      <p class="flipbook-hint">💡 Vuốt ngang hoặc kéo thả trực tiếp trên ảnh để lướt qua từng tấm, chạm ảnh ở giữa để phóng to ✦</p>
     </section>
 
     <!-- Lightbox phóng to toàn màn hình -->
@@ -6949,13 +6947,14 @@ Chúc mừng 100 ngày tình bạn của tụi mình — và cùng hướng tớ
         card.innerHTML = `
           <div class="coverflow-photo-box">
             <div class="coverflow-photo-bg" style="background-image: url('${src}')"></div>
-            <img src="${src}" alt="Ảnh kỷ niệm ${idx + 1}" />
+            <img src="${src}" alt="Ảnh kỷ niệm ${idx + 1}" draggable="false" />
             <span class="coverflow-badge">${formatAlbumCounter(idx)}</span>
             <span class="coverflow-zoom-pill" aria-hidden="true">⤢</span>
           </div>
         `;
 
         card.addEventListener('click', () => {
+          if (coverflowWasDragged) return;
           if (idx === albumCurrentIdx) {
             openAlbumLightbox(idx);
           } else {
@@ -7097,22 +7096,80 @@ Chúc mừng 100 ngày tình bạn của tụi mình — và cùng hướng tớ
       if (albumInput) { albumInput.value = ''; albumInput.click(); }
     });
 
+    let coverflowWasDragged = false;
     if (coverflowStage) {
-      let touchStartX = 0;
-      let touchStartY = 0;
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      let wheelLock = false;
+
+      coverflowStage.style.cursor = 'grab';
+
+      // Vuốt tay siêu nhạy trên điện thoại
       coverflowStage.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches[0]) {
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          coverflowWasDragged = false;
         }
       }, { passive: true });
       coverflowStage.addEventListener('touchend', (e) => {
         if (e.changedTouches && e.changedTouches[0]) {
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 0.8) {
+            coverflowWasDragged = true;
             playPageFlipSound();
             showAlbumPhoto(dx < 0 ? albumCurrentIdx + 1 : albumCurrentIdx - 1, true);
+            setTimeout(() => { coverflowWasDragged = false; }, 220);
+          }
+        }
+      }, { passive: true });
+
+      // Kéo thả bằng chuột trên máy tính
+      coverflowStage.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        coverflowWasDragged = false;
+        startX = e.clientX;
+        coverflowStage.style.cursor = 'grabbing';
+      });
+      window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        coverflowStage.style.cursor = 'grab';
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 32) {
+          coverflowWasDragged = true;
+          playPageFlipSound();
+          showAlbumPhoto(dx < 0 ? albumCurrentIdx + 1 : albumCurrentIdx - 1, true);
+          setTimeout(() => { coverflowWasDragged = false; }, 220);
+        }
+      });
+
+      // Lướt ngang bằng trackpad / con lăn chuột ngang
+      coverflowStage.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 18) {
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          playPageFlipSound();
+          showAlbumPhoto(e.deltaX > 0 ? albumCurrentIdx + 1 : albumCurrentIdx - 1, true);
+          setTimeout(() => { wheelLock = false; }, 340);
+        }
+      }, { passive: false });
+    }
+
+    // Hỗ trợ vuốt ngang cả khi đang xem phóng to toàn màn hình (Lightbox)
+    if (albumLightbox) {
+      let lbStartX = 0;
+      albumLightbox.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) lbStartX = e.touches[0].clientX;
+      }, { passive: true });
+      albumLightbox.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          const dx = e.changedTouches[0].clientX - lbStartX;
+          if (Math.abs(dx) > 32) {
+            showAlbumPhoto(dx < 0 ? albumCurrentIdx + 1 : albumCurrentIdx - 1, false);
           }
         }
       }, { passive: true });
