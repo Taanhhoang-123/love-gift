@@ -5904,46 +5904,15 @@
       
       <div class="qr-modal-header">
         <div class="eyebrow">✦ CHIA SẺ MÓN QUÀ ✦</div>
-        <h2 id="qr-modal-title">Mã QR & Liên Kết Trang Web</h2>
-        <p class="qr-modal-sub">Gửi cho bạn bè để cùng xem món quà kỷ niệm này nhé ✦</p>
+        <h2 id="qr-modal-title">Mã QR Món Quà 100 Ngày</h2>
+        <p class="qr-modal-sub">Quét bằng Camera điện thoại hoặc Zalo để mở ngay nhé ✦</p>
       </div>
 
       <div class="qr-modal-body">
         <div class="qr-frame-wrapper">
           <div class="qr-frame-box">
-            <img id="qr-code-img" src="" alt="Mã QR trang web" loading="eager" />
+            <img id="qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=14&format=png&data=https%3A%2F%2Ftaanhhoang-123.github.io%2Flove-gift%2F" alt="Mã QR trang web" loading="eager" />
             <div class="qr-heart-badge" aria-hidden="true">💖</div>
-          </div>
-          <span class="qr-tip-text">Quét bằng Camera điện thoại hoặc Zalo</span>
-        </div>
-
-        <div class="qr-info-section">
-          <div class="qr-input-group">
-            <label for="share-url-input" class="qr-input-label">Liên kết trang web:</label>
-            <div class="qr-input-wrapper">
-              <input type="text" id="share-url-input" spellcheck="false" autocomplete="off" />
-              <button id="copy-link-btn" class="btn-copy-link" title="Sao chép liên kết">
-                <span id="copy-icon">📋</span>
-                <span id="copy-text">Sao chép</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="qr-actions-row">
-            <a id="download-qr-btn" class="btn-download-qr" download="ma-qr-tang-ban.png" href="#" target="_blank">
-              <span>📥</span> Tải ảnh mã QR
-            </a>
-            <button id="open-link-test-btn" class="btn-test-link" type="button">
-              <span>🔗</span> Mở thử liên kết
-            </button>
-          </div>
-
-          <div class="qr-help-box" id="qr-help-box">
-            <div class="qr-help-title" id="qr-help-title">✨ Cách gửi cho Tuyến quét mã xem được &amp; nghe nhạc:</div>
-            <ul class="qr-help-list" id="qr-help-list">
-              <li><strong>Bước 1 (Đăng lên mạng miễn phí):</strong> Kéo thả cả thư mục <code>love-gift</code> lên <strong>app.netlify.com/drop</strong> (chỉ mất 10 giây là có link <code>https://...</code>).</li>
-              <li><strong>Bước 2 (Tạo mã QR chuẩn):</strong> Mở link web vừa tạo (hoặc dán link đó vào ô phía trên) rồi bấm <strong>Tải ảnh mã QR</strong> gửi cho Tuyến — quét bằng Camera hay Zalo đều xem đủ ảnh &amp; nghe nhạc mượt 100%!</li>
-            </ul>
           </div>
         </div>
       </div>
@@ -7068,61 +7037,14 @@ Chúc mừng 100 ngày tình bạn của tụi mình — và cùng hướng tớ
     }
 
     function updateQRCode(url) {
-      if (!url) return;
-      shareUrlInput.value = url;
-      // Sinh mã QR độ nét cao với viền trắng trang nhã
+      if (!url || !qrImg) return;
       const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=14&format=png&data=' + encodeURIComponent(url);
       qrImg.src = qrApi;
-      downloadQrBtn.href = qrApi;
-
-      const helpTitle = $('qr-help-title');
-      if (helpTitle) {
-        if (url.startsWith('file:')) {
-          helpTitle.textContent = '⚠️ Link file:/// chỉ mở được trên máy bạn — hãy đăng web online để Tuyến quét được mã QR:';
-        } else {
-          helpTitle.textContent = '✅ Mã QR đã sẵn sàng! Gửi ảnh mã QR hoặc link này cho Tuyến xem & nghe nhạc ngay:';
-        }
-      }
-
-      if (testLinkBtn) {
-        testLinkBtn.onclick = () => window.open(url, '_blank');
-      }
-    }
-
-    if (downloadQrBtn) {
-      downloadQrBtn.addEventListener('click', async (e) => {
-        const qrUrl = downloadQrBtn.href;
-        if (!qrUrl || qrUrl === '#') return;
-        e.preventDefault();
-        try {
-          const res = await fetch(qrUrl);
-          const blob = await res.blob();
-          const objUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = objUrl;
-          a.download = 'ma-qr-100-ngay-tuyen.png';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-          showToast('Đã tải ảnh mã QR về máy! ✦');
-        } catch (err) {
-          window.open(qrUrl, '_blank');
-        }
-      });
     }
 
     if (shareBtn && qrModal) {
       shareBtn.addEventListener('click', () => {
-        const currentUrl = getShareUrl();
-        updateQRCode(currentUrl);
-
-        // Cho phép nhập link web nếu đang xem qua file nội bộ
-        if (window.location.protocol === 'file:') {
-          shareUrlInput.placeholder = 'Dán link web của bạn (VD: https://yeucau.netlify.app)...';
-          shareUrlInput.title = 'Bấm vào để nhập hoặc dán link trang web khi bạn đã đăng lên mạng';
-        }
-
+        updateQRCode(getShareUrl());
         qrModal.showModal();
         burst(16);
       });
@@ -7133,31 +7055,6 @@ Chúc mừng 100 ngày tình bạn của tụi mình — và cùng hướng tớ
       qrModal.addEventListener('click', (e) => {
         if (e.target === qrModal) qrModal.close();
       });
-
-      // Lắng nghe khi người dùng nhập link web riêng
-      shareUrlInput.addEventListener('input', () => {
-        const newUrl = shareUrlInput.value.trim();
-        if (newUrl) {
-          try {
-            localStorage.setItem('love_custom_online_url', newUrl);
-          } catch(e) {}
-          updateQRCode(newUrl);
-        }
-      });
-
-      // Sao chép liên kết vào bộ nhớ tạm
-      if (copyLinkBtn) {
-        copyLinkBtn.addEventListener('click', () => {
-          const textToCopy = shareUrlInput.value.trim() || window.location.href;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(textToCopy).then(() => {
-              handleCopySuccess();
-            }).catch(() => fallbackCopy(textToCopy));
-          } else {
-            fallbackCopy(textToCopy);
-          }
-        });
-      }
     }
 
     function handleCopySuccess() {
