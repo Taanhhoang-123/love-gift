@@ -1,0 +1,4 @@
+Đặt file nhạc bài hát bạn thích vào đây với tên:
+- music.mp3
+
+(Web sẽ tự động nhận diện và phát khi bấm vào nút 🎵 ở góc dưới màn hình).

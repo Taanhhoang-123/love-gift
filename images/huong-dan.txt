@@ -1,0 +1,6 @@
+Đặt 3 bức ảnh của hai bạn vào đây và đặt tên lần lượt là:
+- anh1.jpg
+- anh2.jpg
+- anh3.jpg
+
+(Bạn cũng có thể dùng ảnh định dạng .png, chỉ cần sửa lại tên đuôi trong file index.html).
