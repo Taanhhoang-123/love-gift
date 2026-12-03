@@ -4201,14 +4201,10 @@
       .lock-float-heart { display: none; }
       body.locked, .love-lock-overlay { height: 100dvh; }
       .lock-card { max-height: 92dvh; overflow-y: auto; }
-      .lantern-input, .lock-pass-input, #share-url-input { font-size: 16px !important; }
-      .sakura-section, .lantern-section, .aov-banner-section, .ending {
-        content-visibility: auto;
-        contain-intrinsic-size: 1px 460px;
-      }
+      .lantern-input, .lock-pass-input, #share-url-input { font-size: 16px !important; min-width: 0 !important; width: 100%; }
       .lantern-top-bar { padding: 12px 14px 0; }
       .lantern-moon-badge { display: none; }
-      .lantern-form { padding: 4px 5px 4px 14px; }
+      .lantern-form { padding: 5px 6px 5px 12px; gap: 6px; width: 100%; max-width: 100%; }
     }
 
     /* =========================================================
@@ -4975,6 +4971,176 @@
       .album-lightbox-nav { width: 40px; height: 40px; font-size: 22px; }
       .album-lightbox-nav.prev { left: 10px; }
       .album-lightbox-nav.next { right: 10px; }
+    }
+
+    /* =========================================================
+       CHUẨN HÓA HIỂN THỊ ĐIỆN THOẠI (KHÔNG MẤT NỘI DUNG, KHÔNG VỠ FORM)
+    ========================================================= */
+    html, body, main {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    @media (max-width: 768px) {
+      .wrap { width: 92%; max-width: 100%; }
+      header { padding: 0; }
+      nav {
+        height: 54px;
+        gap: 6px;
+        padding: 0 2px;
+      }
+      .brand { font-size: 16.5px; }
+      .links.nav-island {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+        justify-content: flex-start;
+        padding: 3px 4px;
+      }
+      .links a.nav-item {
+        padding: 5px 9px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .nav-right-group { gap: 5px; }
+
+      /* Hero căn giữa chuẩn đẹp trên điện thoại */
+      .hero {
+        padding: 28px 0 20px;
+        gap: 24px;
+      }
+      .hero-badge {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        padding: 6px 14px;
+        margin-bottom: 14px;
+        max-width: 100%;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 8.5vw, 40px) !important;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .hero .intro {
+        border-left: none;
+        padding-left: 0;
+        font-size: 14.5px;
+        line-height: 1.75;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .hero-actions {
+        justify-content: center;
+        margin-top: 22px;
+        gap: 10px;
+      }
+      .hero-actions .primary,
+      .hero-actions .hero-btn-ghost {
+        padding: 12px 20px;
+        font-size: 13.5px;
+      }
+      .art {
+        max-width: 300px;
+        width: 86%;
+        margin: 0 auto;
+      }
+      .art-label { font-size: 22px; }
+
+      /* 3 Khung Polaroid thẳng hàng gọn đẹp trên điện thoại */
+      .section { padding: 48px 0; }
+      .section-title { margin-bottom: 34px; }
+      .section h2 { font-size: clamp(26px, 7.2vw, 34px); }
+      .section-title p { font-size: 14px; }
+      .moments {
+        grid-template-columns: 1fr;
+        max-width: 330px;
+        width: 100%;
+        gap: 30px;
+        padding: 0 4px;
+      }
+      .polaroid-3d-wrapper .polaroid-flipper {
+        transform: none !important;
+      }
+      .card-front { padding: 12px 12px 16px; }
+      .card-front .picture { aspect-ratio: 4 / 4.2; }
+
+      /* Form khóa mật khẩu & Form đèn lồng không bị tràn nút trên màn hình nhỏ */
+      .lock-envelope-stack { width: min(370px, 94vw); }
+      .lock-card { padding: 26px 18px 22px; }
+      .lock-input-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 5px 5px 5px 12px;
+      }
+      .lock-pass-input {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+      }
+      .lock-submit-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 14px;
+        font-size: 12.5px;
+      }
+      .lantern-form {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+      .lantern-input {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+      }
+      .lantern-send-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .lantern-stage { height: 400px; }
+
+      /* Album 3D Coverflow gọn gàng trên màn hình hẹp */
+      .coverflow-stage { height: 420px; }
+      .coverflow-card {
+        width: min(268px, 76vw);
+        height: 372px;
+        margin-left: calc(min(268px, 76vw) / -2);
+        margin-top: -186px;
+      }
+      .coverflow-nav-pill {
+        gap: 8px;
+        padding: 6px 10px;
+        max-width: 94vw;
+      }
+      .coverflow-arrow-btn { width: 34px; height: 34px; font-size: 19px; }
+      .coverflow-dots { gap: 5px; }
+      .coverflow-dot.is-active { width: 20px; }
+      .coverflow-actions-row { gap: 8px; }
+
+      /* Máy đĩa than Vinyl luôn vừa khít mọi màn hình điện thoại */
+      .vinyl-deck {
+        width: min(326px, 92vw);
+        height: 214px;
+        padding: 14px 16px;
+      }
+      .vinyl-platter { width: 168px; height: 168px; }
+      .vinyl-label { width: 68px; height: 68px; }
+      .vinyl-side { width: 76px; }
+      .vinyl-tonearm { height: 98px; }
+
+      /* Đếm ngày & banner Aya */
+      .counter {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .digit { min-height: 88px; padding: 14px 8px; }
+      .digit strong { font-size: 26px; }
+      .aov-banner-card { padding: 24px 16px; }
+      .ending { padding: 56px 18px; }
+      .ending h2 { font-size: 26px; }
     }
   </style>
   <script>
